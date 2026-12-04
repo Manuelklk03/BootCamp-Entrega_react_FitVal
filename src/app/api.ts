@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { GymClass } from "./types";
+import type { GymClass, User } from "./types";
 
 export const api = createApi({
   reducerPath: "api", // dónde se guarda la caché en el store
@@ -20,7 +20,27 @@ export const api = createApi({
       query: (id) => `/classes/${encodeURIComponent(id)}`,
       providesTags: ["Class"],
     }),
+    getMe: builder.query<User, string>({
+      query: (token) => `/users/${encodeURIComponent(token.replace("token-fake-", ""))}`,
+      transformResponse: (response: User) => {
+        const { id, email, role } = response;
+        return { id, email, role };
+      },
+    }),
+    register: builder.mutation<User, { email: string; password: string }>({
+      query: (body) => ({ url: "/users", method: "POST", body: { ...body, role: "member" } }),
+      transformResponse: (response: User) => {
+        const { id, email, role } = response;
+        return { id, email, role };
+      },
+    }),
   }),
 });
 
-export const { useGetClassesQuery, useGetClassQuery } = api;
+export const {
+  useGetClassesQuery,
+  useGetClassQuery,
+  useGetMeQuery,
+  useLazyGetMeQuery,
+  useRegisterMutation,
+} = api;

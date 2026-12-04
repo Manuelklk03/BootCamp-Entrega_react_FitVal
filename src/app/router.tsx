@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import { Layout } from "../components/layout/Layout";
 import { NotFoundPage } from "../components/layout/NotFoundPage";
+import { ClassDetailPage } from "../features/classes/ClassDetailPage";
+import { ClassesPage } from "../features/classes/ClassesPage";
 import { PlansPage } from "../features/plans/PlansPage";
 
 export const router = createBrowserRouter([
@@ -9,6 +11,8 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <PlansPage /> },
+      { path: "classes", element: <ClassesPage /> },
+      { path: "classes/:id", element: <ClassDetailPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

@@ -15,3 +15,11 @@ Al volver a escribir `spin` mientras las consultas sigan en caché, salen cero p
 ## Pregunta 5
 
 La sesión se recupera al recargar porque `localStorage` guarda solo el token y la aplicación vuelve a consultar el usuario. El token simulado contiene un identificador y carece de firma, así que una API real no podría usarlo para verificar la sesión.
+
+## Pregunta 6
+
+json-server permite borrar Crossfit sin token. ProtectedRoute controla el acceso al panel desde React. La API debe validar el token y exigir el rol staff antes de borrar una clase.
+
+## Pregunta 7
+
+El listado declara la etiqueta Class con providesTags. Al crear una clase, la mutación invalida esa etiqueta con invalidatesTags. RTK Query vuelve a pedir el listado si hay una pantalla suscrita.

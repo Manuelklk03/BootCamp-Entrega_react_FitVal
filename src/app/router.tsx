@@ -2,10 +2,12 @@ import { createBrowserRouter } from "react-router";
 import { Layout } from "../components/layout/Layout";
 import { NotFoundPage } from "../components/layout/NotFoundPage";
 import { LoginPage } from "../features/auth/LoginPage";
+import { ProtectedRoute } from "../features/auth/ProtectedRoute";
 import { RegisterPage } from "../features/auth/RegisterPage";
 import { ClassDetailPage } from "../features/classes/ClassDetailPage";
 import { ClassesPage } from "../features/classes/ClassesPage";
 import { PlansPage } from "../features/plans/PlansPage";
+import { StaffPage } from "../features/staff/StaffPage";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +19,10 @@ export const router = createBrowserRouter([
       { path: "classes/:id", element: <ClassDetailPage /> },
       { path: "login", element: <LoginPage /> },
       { path: "register", element: <RegisterPage /> },
+      {
+        element: <ProtectedRoute role="staff" />,
+        children: [{ path: "staff", element: <StaffPage /> }],
+      },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

@@ -49,14 +49,29 @@ El CI (`.github/workflows/ci.yml`) ejecuta HTMLHint, lint, tests y build en cada
 
 ## Capturas
 
-<!-- Pendiente: añadir una captura por página en docs/capturas/ y enlazarla aquí -->
+**Planes**
 
-- [ ] Planes
-- [ ] Horario filtrado por `yoga`
-- [ ] Detalle de una clase
-- [ ] Login
-- [ ] Registro
-- [ ] Panel del personal
+![Planes](docs/capturas/01-planes.png)
+
+**Horario filtrado por `yoga`**
+
+![Horario filtrado](docs/capturas/02-horario-yoga.png)
+
+**Detalle de una clase**
+
+![Detalle](docs/capturas/03-detalle.png)
+
+**Login con contraseña incorrecta**
+
+![Login](docs/capturas/04-login-error.png)
+
+**Registro con contraseña corta**
+
+![Registro](docs/capturas/05-registro-validacion.png)
+
+**Panel del personal**
+
+![Panel](docs/capturas/06-panel.png)
 
 ## Versiones
 

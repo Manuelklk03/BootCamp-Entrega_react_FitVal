@@ -1,5 +1,9 @@
 # Respuestas
 
+## Pregunta 1
+
+Con `_redirects` veo la página "Página no encontrada" de la app: Netlify responde con `index.html` (código 200) y React Router, al ver la ruta `/lo-que-sea`, pinta `NotFoundPage`. Sin `_redirects`, Netlify buscaría un archivo `/lo-que-sea`, no lo encontraría y devolvería su propio `404`, porque la web es de una sola página y esas rutas solo existen en el navegador.
+
 ## Pregunta 2
 
 El temporizador seguiría activo y, al cumplirse los cinco segundos, intentaría actualizar el estado de un componente ya desmontado. `clearTimeout` cancela ese trabajo al salir de la página.

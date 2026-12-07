@@ -16,11 +16,11 @@ export const api = createApi({
   }),
   tagTypes: ["Class"],
   endpoints: (builder) => ({
-    // GET /classes o GET /classes?activity:contains=yoga
+    // GET /classes o GET /classes?activity=yoga
     // <lo que devuelve, lo que recibe>: devuelve un array de clases, recibe el texto a buscar
     getClasses: builder.query<GymClass[], string>({
       query: (activity) =>
-        activity ? `/classes?activity:contains=${encodeURIComponent(activity)}` : "/classes",
+        activity ? `/classes?activity=${encodeURIComponent(activity)}` : "/classes",
       providesTags: ["Class"],
     }),
 
@@ -28,26 +28,19 @@ export const api = createApi({
       query: (id) => `/classes/${encodeURIComponent(id)}`,
       providesTags: ["Class"],
     }),
+    // GET /auth/me. El token va en la cabecera (prepareHeaders); aquí solo sirve de clave de la caché
     getMe: builder.query<User, string>({
-      query: (token) => `/users/${encodeURIComponent(token.replace("token-fake-", ""))}`,
-      transformResponse: (response: User) => {
-        const { id, email, role } = response;
-        return { id, email, role };
-      },
+      query: () => "/auth/me",
     }),
     register: builder.mutation<User, { email: string; password: string }>({
-      query: (body) => ({ url: "/users", method: "POST", body: { ...body, role: "member" } }),
-      transformResponse: (response: User) => {
-        const { id, email, role } = response;
-        return { id, email, role };
-      },
+      query: (body) => ({ url: "/auth/register", method: "POST", body }),
     }),
     createClass: builder.mutation<GymClass, NewGymClass>({
       query: (newClass) => ({ url: "/classes", method: "POST", body: newClass }),
       invalidatesTags: ["Class"],
     }),
-    deleteClass: builder.mutation<GymClass, string>({
-      query: (id) => ({ url: `/classes/${encodeURIComponent(id)}`, method: "DELETE" }),
+    deleteClass: builder.mutation<GymClass, number>({
+      query: (id) => ({ url: `/classes/${id}`, method: "DELETE" }),
       invalidatesTags: ["Class"],
     }),
   }),

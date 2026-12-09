@@ -6,23 +6,15 @@ Stack: React 19, TypeScript, Vite, Redux Toolkit (RTK Query), React Router, Reac
 
 ## Cómo arrancarla
 
-Necesitas dos terminales abiertas a la vez.
+Arranca primero la [API de NestJS y su base de datos PostgreSQL](https://github.com/Manuelklk03/BootCamp---Api-GYM-NEST.JS). Para el frontend, ejecuta:
 
 ```bash
-npm install
+npm ci
 cp .env.example .env   # en PowerShell: Copy-Item .env.example .env
-npm run api            # terminal 1: json-server en http://localhost:3001
-npm run dev            # terminal 2: la web en http://localhost:5173
+npm run dev
 ```
 
-Usuarios de prueba (están en `db.json`):
-
-| Correo | Contraseña | Rol |
-|---|---|---|
-| `staff@fitval.es` | `staff1234` | staff |
-| `lucia@gym.com` | `lucia1234` | socio |
-
-Si `db.json` se llena de pruebas, copia `db.initial.json` encima.
+El ejemplo apunta a `http://localhost:3000/api`. Ajusta `VITE_API_URL` en tu `.env` si la API usa otro puerto. En local, configura `CORS_ORIGIN=http://localhost:5173` en la API y abre la web en esa dirección. Las cuentas se gestionan en la base de datos de la API.
 
 ## Rutas
 
@@ -40,7 +32,6 @@ Si `db.json` se llena de pruebas, copia `db.initial.json` encima.
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm run api` | json-server con `db.json` |
 | `npm run lint` | oxlint |
 | `npm run build` | Comprueba tipos y compila |
 | `npx vitest run` | Pasa los tests una vez |
@@ -75,9 +66,14 @@ El CI (`.github/workflows/ci.yml`) ejecuta HTMLHint, lint, tests y build en cada
 
 ## Versiones
 
-- `v1-json-server`: la web funcionando con json-server (partes 0 a 4).
-- `main`: la web conectada a la API de NestJS (parte 5, en curso).
+- [`v1-json-server`](https://github.com/Manuelklk03/BootCamp-Entrega_react_FitVal/tree/v1-json-server) conserva la versión con datos y cuentas de prueba de las partes 0 a 4.
+- `main` contiene la integración con la API de NestJS. Las preguntas y el diario de la integración están en [respuestas.md](respuestas.md).
 
 ## Despliegue
 
-Netlify: _pendiente de añadir la dirección al terminar la parte 5._
+El sitio [fitval-manuel.netlify.app](https://fitval-manuel.netlify.app) está creado. La publicación funcional queda pendiente de la API de FitVal en Render y de vincular el repositorio a Netlify.
+
+1. Publica la API de FitVal en Render con su base de datos PostgreSQL y comprueba que `/api/health` responde.
+2. Conecta Netlify a la rama `main` de este repositorio. Usa `npm run build` como comando de compilación y `dist` como directorio de publicación.
+3. Configura `VITE_API_URL` en Netlify con la URL HTTPS de la API, incluido `/api`. Configura `CORS_ORIGIN=https://fitval-manuel.netlify.app` en Render. Vuelve a desplegar ambos servicios.
+4. Comprueba los planes, la recarga en `/classes?activity=yoga` y el acceso al panel con una cuenta de staff.
